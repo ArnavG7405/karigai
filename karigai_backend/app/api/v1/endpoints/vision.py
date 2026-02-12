@@ -63,8 +63,8 @@ async def analyze_pattern(
 
 @router.post("/assess-quality")
 async def assess_quality(
-    image_file: UploadFile = File(...),
     product_type: str,
+    image_file: UploadFile = File(...),
     user_id: Optional[str] = None,
     db: Session = Depends(get_db)
 ):

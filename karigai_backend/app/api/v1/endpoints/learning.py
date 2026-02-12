@@ -4,7 +4,7 @@ from typing import List, Optional
 
 from app.core.database import get_db
 from app.schemas.learning import MicroSOPResponse, LearningProgressResponse, ProgressUpdateRequest
-from app.services.learning_service import LearningService
+from app.services.learning_service import MicroSOPService
 
 router = APIRouter()
 
@@ -15,7 +15,7 @@ async def get_recommendations(
     db: Session = Depends(get_db)
 ):
     """Get personalized learning recommendations"""
-    learning_service = LearningService(db)
+    learning_service = MicroSOPService(db)
     
     try:
         recommendations = await learning_service.get_recommendations(user_id)
@@ -31,7 +31,7 @@ async def get_course(
     db: Session = Depends(get_db)
 ):
     """Get course content by ID"""
-    learning_service = LearningService(db)
+    learning_service = MicroSOPService(db)
     
     try:
         course = await learning_service.get_course(course_id, language_code)
@@ -48,7 +48,7 @@ async def update_progress(
     db: Session = Depends(get_db)
 ):
     """Update learning progress"""
-    learning_service = LearningService(db)
+    learning_service = MicroSOPService(db)
     
     try:
         progress = await learning_service.update_progress(request)
@@ -63,7 +63,7 @@ async def get_user_progress(
     db: Session = Depends(get_db)
 ):
     """Get user's learning progress"""
-    learning_service = LearningService(db)
+    learning_service = MicroSOPService(db)
     
     try:
         progress = await learning_service.get_user_progress(user_id)
@@ -78,7 +78,7 @@ async def get_offline_courses(
     db: Session = Depends(get_db)
 ):
     """Get courses available for offline access"""
-    learning_service = LearningService(db)
+    learning_service = MicroSOPService(db)
     
     try:
         courses = await learning_service.get_offline_courses(user_id)

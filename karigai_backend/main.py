@@ -8,6 +8,8 @@ from app.core.config import settings
 from app.core.database import init_db
 from app.api.v1.router import api_router
 from app.core.logging import setup_logging
+from app.core.error_handlers import register_error_handlers
+from app.core.health_checks import router as health_router
 
 
 @asynccontextmanager
@@ -29,6 +31,9 @@ app = FastAPI(
     redoc_url="/redoc" if settings.ENVIRONMENT == "development" else None,
 )
 
+# Register error handlers
+register_error_handlers(app)
+
 # Security middleware
 app.add_middleware(
     TrustedHostMiddleware,
@@ -43,6 +48,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Include health check routes (no prefix for standard health endpoints)
+app.include_router(health_router)
 
 # Include API routes
 app.include_router(api_router, prefix="/api/v1")
