@@ -101,3 +101,11 @@ node_modules/
 # Backup files
 *.bak
 *.backup
+
+# Local guide files with credentials (not for git)
+**/LIGHTNING_AI_SETUP.md
+**/LIGHTNING_AI_IMPLEMENTATION.md
+**/LIGHTNING_AI_STUDIOS_COMPLETE.md
+**/QUICK_START_GUIDE.md
+**/lightning_ai/README.md
+**/lightning_ai/run_all_models.sh

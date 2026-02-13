@@ -12,7 +12,7 @@ psycopg2-binary==2.9.10
 
 # Redis for caching
 redis==5.2.1
-hiredis==3.0.1
+hiredis==3.3.0
 
 # AI/ML Services
 openai==1.59.5
