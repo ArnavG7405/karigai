@@ -6,7 +6,7 @@ KarigAI is a voice-first, multimodal mobile assistant designed to empower India'
 - [Overview](#overview)
 - [Problem Statement](#problem-statement)
 - [Project Objectives](#project-objectives)
-- [Screenshots](#screenshots)
+- [Application Screenshots](#screenshots)
 - [Data and Methodology](#data-and-methodology)
 - [Repository Structure](#repository-structure)
 - [Tech Stack](#tech-stack)
