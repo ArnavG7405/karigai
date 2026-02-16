@@ -6,6 +6,7 @@ KarigAI is a voice-first, multimodal mobile assistant designed to empower India'
 - [Overview](#overview)
 - [Problem Statement](#problem-statement)
 - [Project Objectives](#project-objectives)
+- [Screenshots](#screenshots)
 - [Data and Methodology](#data-and-methodology)
 - [Repository Structure](#repository-structure)
 - [Tech Stack](#tech-stack)
@@ -513,3 +514,17 @@ For support and questions:
 **KarigAI** - Empowering India's informal workforce through AI-powered vernacular assistance.
 
 Built with ❤️ for India's 450+ million informal workers.
+
+
+## Screenshots
+![KarigAI Basic Interface Screenshot](https://github.com/ArnavG7405/karigai/blob/main/Screenshots/Basic%20Interface.jpg?raw=true)
+![KarigAI user profile Screenshot](https://github.com/ArnavG7405/karigai/blob/main/Screenshots/user%20profile%20.jpg?raw=true)
+![KarigAI English voice Interface Screenshot](https://github.com/ArnavG7405/karigai/blob/main/Screenshots/eng%20voice%20input.jpg?raw=true)
+![KarigAI Hindi voice Interface  Screenshot](https://github.com/ArnavG7405/karigai/blob/main/Screenshots/hindi%20voice%20input.jpg?raw=true)
+![KarigAI Availabel langiuages Screenshot](https://github.com/ArnavG7405/karigai/blob/main/Screenshots/Availabel%20Languages.jpg?raw=true)
+![KarigAI visual analysis interface Screenshot](https://github.com/ArnavG7405/karigai/blob/main/Screenshots/visual%20analysis.jpg?raw=true)
+![KarigAI Document handler Screenshot](https://github.com/ArnavG7405/karigai/blob/main/Screenshots/Document%20handler.jpg?raw=true)
+![KarigAI learning base Screenshot](https://github.com/ArnavG7405/karigai/blob/main/Screenshots/learning%20base.jpg?raw=true)
+![KarigAI learning offline Screenshot](https://github.com/ArnavG7405/karigai/blob/main/Screenshots/learning%20offline.jpg?raw=true)
+![KarigAI lerning progress Screenshot](https://github.com/ArnavG7405/karigai/blob/main/Screenshots/learning%20progess.jpg?raw=true)
+![KarigAI Availabel screen sizes Screenshot](https://github.com/ArnavG7405/karigai/blob/main/Screenshots/Availabel%20Screen%20Sizes.jpg?raw=true)
