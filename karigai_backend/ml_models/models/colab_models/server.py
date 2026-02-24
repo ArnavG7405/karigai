@@ -44,9 +44,9 @@ TEMP_DIR = "temp_files"
 os.makedirs(TEMP_DIR, exist_ok=True)
 
 # 2. API Keys
-GROQ_API_KEY = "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"
-GOOGLE_API_KEY = "AIzaSyCMn2hJ6P4OzHTlcWH0lF2QtqzNuoo2WEo"
-HF_API_KEY = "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"
+GROQ_API_KEY = "your_api_key"
+GOOGLE_API_KEY = "your_api_key"
+HF_API_KEY = "your_api_key"
 
 brain_client = Groq(api_key=GROQ_API_KEY)
 
@@ -835,7 +835,7 @@ async def trigger_backup():
         return JSONResponse(status_code=500, content={"error": "Backup failed."})
 
 
-# --- PHASE 13.3: USAGE ANALYTICS DASHBOARD ---
+# ---  USAGE ANALYTICS DASHBOARD ---
 @app.get("/admin/metrics")
 async def get_metrics():
     """Returns real-time usage and cost optimization metrics."""
