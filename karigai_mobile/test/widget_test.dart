@@ -1,13 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import 'package:karigai_mobile/main.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:karigai_mobile/core/app_config.dart';
+import 'package:karigai_mobile/main.dart';
 
 void main() {
   group('KarigAI App Tests', () {
-    testWidgets('App starts and shows home screen', (WidgetTester tester) async {
+    testWidgets('App starts and shows home screen', (tester) async {
       // Build our app and trigger a frame.
       await tester.pumpWidget(
         const ProviderScope(
@@ -22,7 +20,7 @@ void main() {
       expect(find.text('KarigAI'), findsOneWidget);
     });
 
-    testWidgets('Home screen shows feature cards', (WidgetTester tester) async {
+    testWidgets('Home screen shows feature cards', (tester) async {
       await tester.pumpWidget(
         const ProviderScope(
           child: KarigAIApp(),
@@ -38,7 +36,7 @@ void main() {
       expect(find.text('Learning'), findsOneWidget);
     });
 
-    testWidgets('Feature cards are tappable', (WidgetTester tester) async {
+    testWidgets('Feature cards are tappable', (tester) async {
       await tester.pumpWidget(
         const ProviderScope(
           child: KarigAIApp(),

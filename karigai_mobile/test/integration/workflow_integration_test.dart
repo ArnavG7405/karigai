@@ -1,10 +1,10 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/mockito.dart';
-import 'package:mockito/annotations.dart';
 import 'dart:io';
 
-import 'package:karigai_mobile/data/services/workflow_service.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:karigai_mobile/data/services/api_service.dart';
+import 'package:karigai_mobile/data/services/workflow_service.dart';
+import 'package:mockito/annotations.dart';
+import 'package:mockito/mockito.dart';
 
 @GenerateMocks([ApiService])
 import 'workflow_integration_test.mocks.dart';
@@ -84,7 +84,7 @@ void main() {
 
     test('Complete learning recommendation workflow succeeds', () async {
       // Arrange
-      final userId = 'user123';
+      const userId = 'user123';
       final queryHistory = ['how to fix leak', 'pipe repair'];
       when(mockApiService.baseUrl).thenReturn('http://localhost:8000/api/v1');
 
@@ -114,7 +114,7 @@ void main() {
 
     test('Complete offline data sync workflow succeeds', () async {
       // Arrange
-      final userId = 'user123';
+      const userId = 'user123';
       final offlineData = {
         'documents': [
           {'id': 'doc1', 'data': 'test'}
@@ -151,25 +151,25 @@ void main() {
 
     test('Workflows support Hindi language', () async {
       // Test Hindi language support
-      final languageCode = 'hi-IN';
+      const languageCode = 'hi-IN';
       expect(languageCode, equals('hi-IN'));
     });
 
     test('Workflows support Malayalam language', () async {
       // Test Malayalam language support
-      final languageCode = 'ml-IN';
+      const languageCode = 'ml-IN';
       expect(languageCode, equals('ml-IN'));
     });
 
     test('Workflows support English language', () async {
       // Test English language support
-      final languageCode = 'en-US';
+      const languageCode = 'en-US';
       expect(languageCode, equals('en-US'));
     });
 
     test('Workflows support Punjabi language', () async {
       // Test Punjabi language support
-      final languageCode = 'pa-IN';
+      const languageCode = 'pa-IN';
       expect(languageCode, equals('pa-IN'));
     });
   });
@@ -245,7 +245,7 @@ void main() {
 
     test('Workflow provides user-friendly error messages', () async {
       // Test error message localization
-      final errorMessage = 'कुछ गलत हो गया। कृपया फिर से प्रयास करें।';
+      const errorMessage = 'कुछ गलत हो गया। कृपया फिर से प्रयास करें।';
       expect(errorMessage, isNotEmpty);
     });
 

@@ -11,10 +11,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Test performance monitor for property-based testing
 class TestPerformanceMonitor {
-  final List<PerformanceMetric> _metrics = [];
-  final int maxMetricsCount;
 
   TestPerformanceMonitor({this.maxMetricsCount = 1000});
+  final List<PerformanceMetric> _metrics = [];
+  final int maxMetricsCount;
 
   Future<T> trackOperation<T>(
     String operationName,
@@ -53,9 +53,7 @@ class TestPerformanceMonitor {
 
   List<PerformanceMetric> getMetrics() => List.unmodifiable(_metrics);
 
-  List<PerformanceMetric> getMetricsForOperation(String operationName) {
-    return _metrics.where((m) => m.operationName == operationName).toList();
-  }
+  List<PerformanceMetric> getMetricsForOperation(String operationName) => _metrics.where((m) => m.operationName == operationName).toList();
 
   Duration? getAverageDuration(String operationName) {
     final metrics = getMetricsForOperation(operationName);
@@ -111,11 +109,6 @@ class TestPerformanceMonitor {
 }
 
 class PerformanceMetric {
-  final String operationName;
-  final Duration duration;
-  final DateTime timestamp;
-  final bool success;
-  final String? error;
 
   PerformanceMetric({
     required this.operationName,
@@ -124,6 +117,11 @@ class PerformanceMetric {
     required this.success,
     this.error,
   });
+  final String operationName;
+  final Duration duration;
+  final DateTime timestamp;
+  final bool success;
+  final String? error;
 }
 
 /// Simulated load generator
@@ -170,7 +168,7 @@ void main() {
       const iterations = 20;
       const maxAcceptableMs = 100;
 
-      for (int i = 0; i < iterations; i++) {
+      for (var i = 0; i < iterations; i++) {
         await monitor.trackOperation(
           'normal_operation',
           () => loadGenerator.simulateOperation(
@@ -199,7 +197,7 @@ void main() {
       const iterations = 20;
 
       // Measure normal load performance
-      for (int i = 0; i < iterations; i++) {
+      for (var i = 0; i < iterations; i++) {
         await monitor.trackOperation(
           'normal_load_op',
           () => loadGenerator.simulateOperation(
@@ -212,7 +210,7 @@ void main() {
       final normalAvg = monitor.getAverageDuration('normal_load_op');
 
       // Measure high load performance
-      for (int i = 0; i < iterations; i++) {
+      for (var i = 0; i < iterations; i++) {
         await monitor.trackOperation(
           'high_load_op',
           () => loadGenerator.simulateOperation(
@@ -242,7 +240,7 @@ void main() {
       const iterations = 50;
       const maxP95Ms = 200;
 
-      for (int i = 0; i < iterations; i++) {
+      for (var i = 0; i < iterations; i++) {
         await monitor.trackOperation(
           'bounded_operation',
           () => loadGenerator.simulateOperation(
@@ -269,10 +267,10 @@ void main() {
       const concurrentOperations = 10;
       const iterations = 5;
 
-      for (int round = 0; round < iterations; round++) {
+      for (var round = 0; round < iterations; round++) {
         final futures = <Future>[];
         
-        for (int i = 0; i < concurrentOperations; i++) {
+        for (var i = 0; i < concurrentOperations; i++) {
           futures.add(
             monitor.trackOperation(
               'concurrent_op_$i',
@@ -290,7 +288,7 @@ void main() {
       final stats = monitor.getStatistics();
       
       // Property: All operations should complete successfully
-      for (int i = 0; i < concurrentOperations; i++) {
+      for (var i = 0; i < concurrentOperations; i++) {
         final opStats = stats['concurrent_op_$i'];
         expect(opStats, isNotNull);
         expect(
@@ -308,7 +306,7 @@ void main() {
 
       // Start heavy operations
       final heavyFutures = <Future>[];
-      for (int i = 0; i < 5; i++) {
+      for (var i = 0; i < 5; i++) {
         heavyFutures.add(
           monitor.trackOperation(
             'heavy_operation',
@@ -321,7 +319,7 @@ void main() {
       }
 
       // Interleave light operations
-      for (int i = 0; i < iterations; i++) {
+      for (var i = 0; i < iterations; i++) {
         await monitor.trackOperation(
           'light_operation',
           () => loadGenerator.simulateOperation(
@@ -348,9 +346,9 @@ void main() {
       // **Validates: Requirements 10.4**
       
       const iterations = 30;
-      int errorCount = 0;
+      var errorCount = 0;
 
-      for (int i = 0; i < iterations; i++) {
+      for (var i = 0; i < iterations; i++) {
         try {
           await monitor.trackOperation(
             'error_test_operation',
@@ -388,7 +386,7 @@ void main() {
       
       const iterations = 25;
 
-      for (int i = 0; i < iterations; i++) {
+      for (var i = 0; i < iterations; i++) {
         await monitor.trackOperation(
           'metrics_test',
           () => loadGenerator.simulateOperation(
@@ -421,7 +419,7 @@ void main() {
       const spikeIterations = 20;
 
       // Measure baseline performance
-      for (int i = 0; i < normalIterations; i++) {
+      for (var i = 0; i < normalIterations; i++) {
         await monitor.trackOperation(
           'baseline',
           () => loadGenerator.simulateOperation(
@@ -434,7 +432,7 @@ void main() {
       final baselineAvg = monitor.getAverageDuration('baseline');
 
       // Simulate load spike
-      for (int i = 0; i < spikeIterations; i++) {
+      for (var i = 0; i < spikeIterations; i++) {
         await monitor.trackOperation(
           'spike',
           () => loadGenerator.simulateOperation(
@@ -445,7 +443,7 @@ void main() {
       }
 
       // Measure recovery performance
-      for (int i = 0; i < normalIterations; i++) {
+      for (var i = 0; i < normalIterations; i++) {
         await monitor.trackOperation(
           'recovery',
           () => loadGenerator.simulateOperation(
@@ -477,7 +475,7 @@ void main() {
 
       final limitedMonitor = TestPerformanceMonitor(maxMetricsCount: maxMetricsCount);
 
-      for (int i = 0; i < iterations; i++) {
+      for (var i = 0; i < iterations; i++) {
         await limitedMonitor.trackOperation(
           'bounded_metrics',
           () => loadGenerator.simulateOperation(
@@ -504,7 +502,7 @@ void main() {
       final operationTypes = ['type_a', 'type_b', 'type_c'];
 
       for (final opType in operationTypes) {
-        for (int i = 0; i < iterations; i++) {
+        for (var i = 0; i < iterations; i++) {
           await monitor.trackOperation(
             opType,
             () => loadGenerator.simulateOperation(

@@ -1,12 +1,13 @@
-import 'package:flutter_test/flutter_test.dart';
+import 'dart:io';
+
 import 'package:dio/dio.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:karigai_mobile/data/services/api_service.dart';
-import 'package:karigai_mobile/data/services/voice_api_service.dart';
-import 'package:karigai_mobile/data/services/vision_api_service.dart';
 import 'package:karigai_mobile/data/services/document_api_service.dart';
 import 'package:karigai_mobile/data/services/learning_api_service.dart';
 import 'package:karigai_mobile/data/services/user_api_service.dart';
-import 'dart:io';
+import 'package:karigai_mobile/data/services/vision_api_service.dart';
+import 'package:karigai_mobile/data/services/voice_api_service.dart';
 
 void main() {
   group('API Integration Tests', () {
@@ -135,7 +136,6 @@ void main() {
         try {
           final result = await voiceApiService.speechToText(
             audioFile: audioFile,
-            languageCode: 'hi-IN',
           );
           expect(result, isA<Map<String, dynamic>>());
         } catch (e) {
@@ -170,7 +170,6 @@ void main() {
         try {
           final text = await visionApiService.extractText(
             imageFile: imageFile,
-            languageCode: 'hi-IN',
           );
           expect(text, isA<String>());
         } catch (e) {

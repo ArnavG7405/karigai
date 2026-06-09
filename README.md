@@ -41,9 +41,8 @@ KarigAI addresses these challenges through vernacular, voice-first AI assistance
 2. Provide visual troubleshooting for equipment and machinery
 3. Deliver micro-learning modules for skill development
 4. Offer pattern analysis for traditional crafts
-5. Implement quality assessment for agricultural products
-6. Support offline functionality for areas with limited connectivity
-7. Ensure data privacy and security compliance
+5. Support offline functionality for areas with limited connectivity
+6. Ensure data privacy and security compliance
 
 ## Data and Methodology
 
@@ -505,7 +504,7 @@ For support and questions:
 - OpenAI for Whisper and GPT models
 - ElevenLabs for TTS services
 - Flutter team for the mobile framework
-- FastAPI team for the backend framework
+- FastAPI & Docker team for the backend framework
 - The open-source community
 
 ---
