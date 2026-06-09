@@ -1,11 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:karigai_mobile/presentation/widgets/voice_input_widget.dart';
 import 'package:karigai_mobile/presentation/widgets/audio_visualizer_widget.dart';
 import 'package:karigai_mobile/presentation/widgets/language_selection_widget.dart';
 import 'package:karigai_mobile/presentation/widgets/voice_confirmation_dialog.dart';
-import 'package:karigai_mobile/core/localization/app_localizations.dart';
+import 'package:karigai_mobile/presentation/widgets/voice_input_widget.dart';
 
 void main() {
   group('Voice Widgets Compilation Tests', () {

@@ -102,6 +102,9 @@ node_modules/
 *.bak
 *.backup
 
+# Separate projects (not part of Karigai)
+federated-eeg/
+
 # Local guide files with credentials (not for git)
 **/LIGHTNING_AI_SETUP.md
 **/LIGHTNING_AI_IMPLEMENTATION.md

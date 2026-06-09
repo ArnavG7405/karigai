@@ -1,6 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:karigai_mobile/data/services/websocket_service.dart';
-import 'dart:async';
 
 void main() {
   group('WebSocket Integration Tests', () {
@@ -86,9 +87,7 @@ void main() {
       expect(transcriptionStream, isA<Stream<Map<String, dynamic>>>());
       
       final transcriptions = <Map<String, dynamic>>[];
-      final subscription = transcriptionStream.listen((data) {
-        transcriptions.add(data);
-      });
+      final subscription = transcriptionStream.listen(transcriptions.add);
       
       try {
         await wsService.connect();
@@ -96,7 +95,6 @@ void main() {
         if (wsService.isConnected) {
           wsService.startTranscription(
             sessionId: 'test_session',
-            languageCode: 'hi-IN',
           );
           
           // Wait for potential transcription data
@@ -114,9 +112,7 @@ void main() {
       expect(progressStream, isA<Stream<Map<String, dynamic>>>());
       
       final progressUpdates = <Map<String, dynamic>>[];
-      final subscription = progressStream.listen((data) {
-        progressUpdates.add(data);
-      });
+      final subscription = progressStream.listen(progressUpdates.add);
       
       try {
         await wsService.connect();
@@ -231,7 +227,6 @@ void main() {
         if (wsService.isConnected) {
           wsService.startTranscription(
             sessionId: 'test_session_1',
-            languageCode: 'hi-IN',
           );
           
           await Future.delayed(const Duration(seconds: 1));
@@ -268,7 +263,7 @@ void main() {
           wsService.startTranscription(sessionId: 'test_session_3');
           
           // Send mock audio chunks
-          for (int i = 0; i < 5; i++) {
+          for (var i = 0; i < 5; i++) {
             wsService.sendAudioChunk(
               sessionId: 'test_session_3',
               audioData: 'mock_audio_data_$i',

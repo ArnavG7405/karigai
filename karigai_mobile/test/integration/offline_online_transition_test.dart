@@ -1,7 +1,8 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:karigai_mobile/data/services/connection_monitor_service.dart';
-import 'package:karigai_mobile/data/services/api_service.dart';
 import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:karigai_mobile/data/services/api_service.dart';
+import 'package:karigai_mobile/data/services/connection_monitor_service.dart';
 
 void main() {
   group('Offline/Online Transition Tests', () {
@@ -122,9 +123,7 @@ void main() {
       
       final statusChanges = <ConnectionStatus>[];
       final subscription = connectionMonitor.connectionStatusStream.listen(
-        (status) {
-          statusChanges.add(status);
-        },
+        statusChanges.add,
       );
       
       // Wait for potential status changes
@@ -156,9 +155,7 @@ void main() {
       
       final statusChanges = <ConnectionStatus>[];
       final subscription = connectionMonitor.connectionStatusStream.listen(
-        (status) {
-          statusChanges.add(status);
-        },
+        statusChanges.add,
       );
       
       // Simulate rapid changes by waiting and checking

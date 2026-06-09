@@ -12,6 +12,11 @@ import 'package:flutter_test/flutter_test.dart';
 /// Test cache implementation for property-based testing
 /// This simulates the behavior of the actual CacheManager
 class TestCacheManager {
+
+  TestCacheManager({
+    this.maxMemoryCacheSize = 10 * 1024 * 1024,
+    this.maxDiskCacheSize = 50 * 1024 * 1024,
+  });
   final Map<String, TestCacheEntry> _memoryCache = {};
   final Map<String, TestCacheEntry> _diskCache = {};
   
@@ -19,11 +24,6 @@ class TestCacheManager {
   final int maxDiskCacheSize;
   int _currentMemorySize = 0;
   int _currentDiskSize = 0;
-
-  TestCacheManager({
-    this.maxMemoryCacheSize = 10 * 1024 * 1024,
-    this.maxDiskCacheSize = 50 * 1024 * 1024,
-  });
 
   Future<void> put(
     String key,
@@ -127,8 +127,7 @@ class TestCacheManager {
     _currentDiskSize = 0;
   }
 
-  Future<Map<String, dynamic>> getStatistics() async {
-    return {
+  Future<Map<String, dynamic>> getStatistics() async => {
       'memoryCacheSize': _currentMemorySize,
       'diskCacheSize': _currentDiskSize,
       'memoryCacheEntries': _memoryCache.length,
@@ -140,7 +139,6 @@ class TestCacheManager {
       'diskUsagePercent': 
           (_currentDiskSize / maxDiskCacheSize * 100).toStringAsFixed(2),
     };
-  }
 
   Future<void> _putInMemoryCache(TestCacheEntry entry) async {
     // Evict if necessary
@@ -196,6 +194,13 @@ class TestCacheManager {
 }
 
 class TestCacheEntry {
+
+  TestCacheEntry({
+    required this.key,
+    required this.data,
+    required this.createdAt,
+    required this.accessCount, required this.lastAccessedAt, required this.sizeInBytes, this.expiresAt,
+  });
   final String key;
   final String data;
   final DateTime createdAt;
@@ -203,16 +208,6 @@ class TestCacheEntry {
   final int accessCount;
   final DateTime lastAccessedAt;
   final int sizeInBytes;
-
-  TestCacheEntry({
-    required this.key,
-    required this.data,
-    required this.createdAt,
-    this.expiresAt,
-    required this.accessCount,
-    required this.lastAccessedAt,
-    required this.sizeInBytes,
-  });
 
   TestCacheEntry copyWith({
     String? key,
@@ -222,8 +217,7 @@ class TestCacheEntry {
     int? accessCount,
     DateTime? lastAccessedAt,
     int? sizeInBytes,
-  }) {
-    return TestCacheEntry(
+  }) => TestCacheEntry(
       key: key ?? this.key,
       data: data ?? this.data,
       createdAt: createdAt ?? this.createdAt,
@@ -232,7 +226,6 @@ class TestCacheEntry {
       lastAccessedAt: lastAccessedAt ?? this.lastAccessedAt,
       sizeInBytes: sizeInBytes ?? this.sizeInBytes,
     );
-  }
 
   bool get isExpired {
     if (expiresAt == null) return false;
@@ -246,8 +239,7 @@ void main() {
 
     setUp(() async {
       cacheManager = TestCacheManager(
-        maxMemoryCacheSize: 10 * 1024 * 1024, // 10 MB for testing
-        maxDiskCacheSize: 50 * 1024 * 1024, // 50 MB for testing
+        
       );
       await cacheManager.clear();
     });
@@ -260,9 +252,9 @@ void main() {
       // **Validates: Requirements 10.5**
       
       final random = Random();
-      final iterations = 20;
+      const iterations = 20;
       
-      for (int i = 0; i < iterations; i++) {
+      for (var i = 0; i < iterations; i++) {
         final key = 'test_key_$i';
         final data = _generateRandomData(random, 1000);
         
@@ -285,7 +277,7 @@ void main() {
       }
       
       // Property: Multiple accesses should maintain cache integrity
-      for (int i = 0; i < iterations; i++) {
+      for (var i = 0; i < iterations; i++) {
         final key = 'test_key_$i';
         final cachedData = await cacheManager.get(key);
         expect(cachedData, isNotNull, reason: 'Previously cached data should still be retrievable');
@@ -300,20 +292,20 @@ void main() {
       final data = _generateRandomData(random, 500);
       
       // Cache all items
-      for (var key in keys) {
+      for (final key in keys) {
         await cacheManager.put(key, data);
       }
       
       // Access some items frequently
       final frequentKeys = keys.take(3).toList();
-      for (int i = 0; i < 10; i++) {
-        for (var key in frequentKeys) {
+      for (var i = 0; i < 10; i++) {
+        for (final key in frequentKeys) {
           await cacheManager.get(key);
         }
       }
       
       // Property: Frequently accessed items should still be in cache
-      for (var key in frequentKeys) {
+      for (final key in frequentKeys) {
         final exists = await cacheManager.contains(key);
         expect(exists, isTrue, reason: 'Frequently accessed items should remain cached');
         
@@ -329,8 +321,8 @@ void main() {
       final testKeys = List.generate(20, (i) => 'hit_rate_key_$i');
       
       // First pass - populate cache
-      int firstPassHits = 0;
-      for (var key in testKeys) {
+      var firstPassHits = 0;
+      for (final key in testKeys) {
         final data = _generateRandomData(random, 300);
         await cacheManager.put(key, data);
         
@@ -340,8 +332,8 @@ void main() {
       }
       
       // Second pass - should have higher hit rate
-      int secondPassHits = 0;
-      for (var key in testKeys) {
+      var secondPassHits = 0;
+      for (final key in testKeys) {
         final exists = await cacheManager.contains(key);
         if (exists) secondPassHits++;
       }
@@ -365,12 +357,12 @@ void main() {
       // **Validates: Requirements 10.5**
       
       final random = Random();
-      final smallDataSize = 100;
-      final itemCount = 50;
+      const smallDataSize = 100;
+      const itemCount = 50;
       
       // Fill cache with items
       final keys = <String>[];
-      for (int i = 0; i < itemCount; i++) {
+      for (var i = 0; i < itemCount; i++) {
         final key = 'eviction_key_$i';
         keys.add(key);
         final data = _generateRandomData(random, smallDataSize);
@@ -379,22 +371,22 @@ void main() {
       
       // Access first 10 items frequently
       final frequentKeys = keys.take(10).toList();
-      for (int i = 0; i < 5; i++) {
-        for (var key in frequentKeys) {
+      for (var i = 0; i < 5; i++) {
+        for (final key in frequentKeys) {
           await cacheManager.get(key);
         }
       }
       
       // Add more items to trigger eviction
-      for (int i = 0; i < 30; i++) {
+      for (var i = 0; i < 30; i++) {
         final key = 'new_key_$i';
         final data = _generateRandomData(random, smallDataSize);
         await cacheManager.put(key, data);
       }
       
       // Property: Frequently accessed items should still be available
-      int frequentItemsStillCached = 0;
-      for (var key in frequentKeys) {
+      var frequentItemsStillCached = 0;
+      for (final key in frequentKeys) {
         final exists = await cacheManager.contains(key);
         if (exists) frequentItemsStillCached++;
       }
@@ -410,14 +402,14 @@ void main() {
       // **Validates: Requirements 10.5**
       
       final random = Random();
-      final itemCount = 15;
+      const itemCount = 15;
       
       // Get initial stats
       final initialStats = await cacheManager.getStatistics();
       final initialEntries = initialStats['memoryCacheEntries'] as int;
       
       // Add items to cache
-      for (int i = 0; i < itemCount; i++) {
+      for (var i = 0; i < itemCount; i++) {
         final key = 'stats_key_$i';
         final data = _generateRandomData(random, 200);
         await cacheManager.put(key, data);
@@ -455,10 +447,10 @@ void main() {
       // **Validates: Requirements 10.5**
       
       final random = Random();
-      final shortTTL = const Duration(milliseconds: 100);
+      const shortTTL = Duration(milliseconds: 100);
       
       // Cache item with short TTL
-      final key = 'ttl_test_key';
+      const key = 'ttl_test_key';
       final data = _generateRandomData(random, 100);
       await cacheManager.put(key, data, ttl: shortTTL);
       
@@ -478,7 +470,7 @@ void main() {
       // **Validates: Requirements 10.5**
       
       final random = Random();
-      final key = 'memory_only_key';
+      const key = 'memory_only_key';
       final data = _generateRandomData(random, 100);
       
       // Cache with memory-only flag
@@ -505,20 +497,20 @@ void main() {
       // **Validates: Requirements 10.5**
       
       final random = Random();
-      final key = 'concurrent_key';
+      const key = 'concurrent_key';
       final data = _generateRandomData(random, 500);
       
       // Perform concurrent writes and reads
       final futures = <Future>[];
       
       // Concurrent writes
-      for (int i = 0; i < 5; i++) {
-        futures.add(cacheManager.put('$key\_$i', data));
+      for (var i = 0; i < 5; i++) {
+        futures.add(cacheManager.put('${key}_$i', data));
       }
       
       // Concurrent reads
-      for (int i = 0; i < 5; i++) {
-        futures.add(cacheManager.get('$key\_$i'));
+      for (var i = 0; i < 5; i++) {
+        futures.add(cacheManager.get('${key}_$i'));
       }
       
       // Wait for all operations
@@ -528,7 +520,7 @@ void main() {
       expect(results, hasLength(10), reason: 'All concurrent operations should complete');
       
       // Property: Reads should return data or null (no exceptions)
-      for (int i = 5; i < 10; i++) {
+      for (var i = 5; i < 10; i++) {
         expect(
           results[i] == null || results[i] is String,
           isTrue,
@@ -544,26 +536,26 @@ void main() {
       final keys = List.generate(10, (i) => 'invalidation_key_$i');
       
       // Cache all items
-      for (var key in keys) {
+      for (final key in keys) {
         final data = _generateRandomData(random, 100);
         await cacheManager.put(key, data);
       }
       
       // Remove specific items
       final keysToRemove = keys.take(3).toList();
-      for (var key in keysToRemove) {
+      for (final key in keysToRemove) {
         await cacheManager.remove(key);
       }
       
       // Property: Removed items should not exist
-      for (var key in keysToRemove) {
+      for (final key in keysToRemove) {
         final exists = await cacheManager.contains(key);
         expect(exists, isFalse, reason: 'Removed items should not exist in cache');
       }
       
       // Property: Other items should still exist
       final remainingKeys = keys.skip(3).toList();
-      for (var key in remainingKeys) {
+      for (final key in remainingKeys) {
         final exists = await cacheManager.contains(key);
         expect(exists, isTrue, reason: 'Non-removed items should still exist');
       }
@@ -573,11 +565,11 @@ void main() {
       // **Validates: Requirements 10.5**
       
       final random = Random();
-      final itemCount = 20;
+      const itemCount = 20;
       
       // Fill cache
       final keys = <String>[];
-      for (int i = 0; i < itemCount; i++) {
+      for (var i = 0; i < itemCount; i++) {
         final key = 'clear_test_key_$i';
         keys.add(key);
         final data = _generateRandomData(random, 100);
@@ -585,8 +577,8 @@ void main() {
       }
       
       // Verify items exist
-      int existingBefore = 0;
-      for (var key in keys) {
+      var existingBefore = 0;
+      for (final key in keys) {
         if (await cacheManager.contains(key)) existingBefore++;
       }
       expect(existingBefore, greaterThan(0), reason: 'Items should exist before clear');
@@ -595,8 +587,8 @@ void main() {
       await cacheManager.clear();
       
       // Property: No items should exist after clear
-      int existingAfter = 0;
-      for (var key in keys) {
+      var existingAfter = 0;
+      for (final key in keys) {
         if (await cacheManager.contains(key)) existingAfter++;
       }
       expect(existingAfter, equals(0), reason: 'No items should exist after clear');

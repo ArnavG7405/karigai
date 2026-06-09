@@ -66,7 +66,7 @@ void main() {
         progressId: 'prog-1',
         userId: 'user-1',
         courseId: 'course-1',
-        completionPercentage: 0.0,
+        completionPercentage: 0,
       );
 
       final inProgress = LearningProgressModel(
@@ -80,7 +80,7 @@ void main() {
         progressId: 'prog-3',
         userId: 'user-1',
         courseId: 'course-3',
-        completionPercentage: 1.0,
+        completionPercentage: 1,
       );
 
       expect(notStarted.notStarted, true);
